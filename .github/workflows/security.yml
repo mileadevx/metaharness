@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   cargo-audit:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4
@@ -33,7 +33,7 @@ jobs:
           --ignore RUSTSEC-2026-0173
 
   cargo-deny:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # iter 59 soft-gate: cargo-deny's `check` subcommand loads the
     # rustsec/advisory-db, and any single malformed advisory TOML upstream
     # (e.g. RUSTSEC-2026-0124 on 2026-06-14) parse-errors the WHOLE job —
@@ -57,7 +57,7 @@ jobs:
           # to load the whole DB. Job is continue-on-error anyway (non-blocking).
 
   npm-audit:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -74,7 +74,7 @@ jobs:
     # single source-of-truth for "is this branch shippable from a deps
     # safety perspective" — duplicates the per-tool jobs above but with
     # one exit code, easy for branch-protection to gate on.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4
@@ -91,7 +91,7 @@ jobs:
   sbom:
     # iter 50: generate an SPDX-2.3 SBOM (npm + cargo) and upload as a
     # CI artifact for downstream auditors / regulated-industry users.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -111,7 +111,7 @@ jobs:
           if-no-files-found: error
 
   codeql:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: github/codeql-action/init@a2983b8bed1923f44751c5c43237f479442827b3

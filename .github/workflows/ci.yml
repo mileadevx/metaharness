@@ -269,7 +269,7 @@ jobs:
   # ─────────────────────────────────────────────────────────────────────
   bench:
     name: Bench (smoke)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     needs: [node]
     steps:
@@ -307,6 +307,6 @@ jobs:
   ci-pass:
     name: CI passed
     needs: [rust, wasm, node, meta-proxy-launchagent, meta-proxy-scheduled-task, pack-install, bench]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - run: echo "All cross-platform gates green."

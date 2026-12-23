@@ -179,7 +179,7 @@ jobs:
           # catch BEFORE users complain.
 
   smoke-published-lib:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -230,7 +230,7 @@ jobs:
     # uses the Anthropic claude CLI under `claude -p` AND
     # `claude -p --plugin-dir <harness>` once iter-131 lands the
     # .claude-plugin/plugin.json template entry.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -289,7 +289,7 @@ jobs:
     # wrapper still passes. A scoped sample (not all 18) keeps CI fast
     # while covering one host wrapper + one vertical wrapper + the
     # claude-code wrapper (the most-used path).
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: { node-version: '20' }
@@ -346,7 +346,7 @@ jobs:
           [ "$fail" -eq 0 ] && echo "PASS: all sampled wrappers scaffold" || { echo "FAIL"; exit 1; }
 
   notify-on-fail:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [smoke-published-cli, smoke-published-lib, smoke-all-hosts, smoke-example-packages]
     if: failure() && github.event_name == 'schedule'
     steps:
